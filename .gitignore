@@ -1,0 +1,43 @@
+# Environment variables (contains API keys — never commit)
+.env
+*.env
+
+# Disk cache — large binary files, regenerated automatically
+backend/live_data/.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+/dist/
+build/
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / Vite
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# User data (contains password hashes and session tokens — never commit)
+backend/users.json
+backend/sessions.json
+backend/accounts.db
+backend/accounts.db-shm
+backend/accounts.db-wal
+
+# Claude
+.claude/
+.claude

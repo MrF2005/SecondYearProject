@@ -1,0 +1,45 @@
+# Dependencies (reinstalled inside container)
+node_modules/
+.venv/
+venv/
+env/
+
+# Build output (rebuilt inside container)
+frontend/dist/
+
+# Git
+.git/
+.gitignore
+
+# Environment files (passed at runtime, not baked in)
+.env
+*.env
+backend/.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude
+.claude/
+
+# User data
+backend/users.json
+backend/sessions.json
+
+# Disk cache
+backend/live_data/.cache/
+
+# Docs
+*.md
+*.pdf

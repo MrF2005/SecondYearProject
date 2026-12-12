@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCSC Software Security Code of Practice - Compliance Review</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-hi: #273449;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --good: #10b981;
+    --warn: #f59e0b;
+    --bad: #ef4444;
+    --partial: #eab308;
+    --accent: #60a5fa;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    padding: 32px 24px 20px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  header h1 { margin: 0 0 8px; font-size: 28px; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat {
+    background: var(--panel);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .stat-num { font-size: 36px; font-weight: 700; margin: 4px 0; }
+  .stat-label { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat.good .stat-num { color: var(--good); }
+  .stat.partial .stat-num { color: var(--partial); }
+  .stat.bad .stat-num { color: var(--bad); }
+  .stat.total .stat-num { color: var(--accent); }
+
+  .progress-wrap {
+    background: var(--panel);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .progress-bar {
+    display: flex;
+    height: 24px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 12px 0 8px;
+  }
+  .progress-seg { transition: flex 0.3s; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #0f172a; }
+  .progress-seg.good { background: var(--good); }
+  .progress-seg.partial { background: var(--partial); }
+  .progress-seg.bad { background: var(--bad); }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+  .legend span::before {
+    content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle;
+  }
+  .legend .l-good::before { background: var(--good); }
+  .legend .l-partial::before { background: var(--partial); }
+  .legend .l-bad::before { background: var(--bad); }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .filter-btn {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover { background: var(--panel-hi); }
+  .filter-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
+
+  .theme {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .theme-header {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    background: var(--panel-hi);
+  }
+  .theme-header:hover { background: #2f3d55; }
+  .theme-title { font-size: 18px; font-weight: 600; }
+  .theme-body { padding: 0 20px 12px; display: none; }
+  .theme.open .theme-body { display: block; }
+  .caret { transition: transform 0.2s; }
+  .theme.open .caret { transform: rotate(90deg); }
+
+  .principle {
+    border-top: 1px solid var(--border);
+    padding: 16px 0;
+  }
+  .principle-header {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    cursor: pointer;
+  }
+  .status-dot {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    margin-top: 5px;
+  }
+  .status-dot.good { background: var(--good); box-shadow: 0 0 8px rgba(16, 185, 129, 0.5); }
+  .status-dot.partial { background: var(--partial); box-shadow: 0 0 8px rgba(234, 179, 8, 0.5); }
+  .status-dot.bad { background: var(--bad); box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
+  .principle-num { color: var(--accent); font-weight: 600; margin-right: 6px; }
+  .principle-title { font-weight: 500; }
+  .principle-details { margin: 12px 0 0 26px; display: none; }
+  .principle.open .principle-details { display: block; }
+  .claims-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  .claims-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .claims-table td:first-child { width: 24px; }
+  .claims-table .c-good td:nth-child(3) { color: var(--muted); }
+  .icon-cell { text-align: center; font-weight: 700; }
+  .icon-cell.good { color: var(--good); }
+  .icon-cell.partial { color: var(--partial); }
+  .icon-cell.bad { color: var(--bad); }
+
+  .gap-box {
+    margin-top: 10px;
+    padding: 12px;
+    background: rgba(239, 68, 68, 0.08);
+    border-left: 3px solid var(--bad);
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .gap-box.partial { background: rgba(234, 179, 8, 0.08); border-left-color: var(--partial); }
+  .gap-box h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+  .gap-box ul { margin: 4px 0 0 18px; padding: 0; }
+  .gap-box li { margin-bottom: 4px; }
+  .file-ref { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; background: rgba(255,255,255,0.06); padding: 1px 6px; border-radius: 3px; color: var(--accent); }
+
+  .priority-section {
+    margin-top: 40px;
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid var(--border);
+  }
+  .priority-section h2 { margin-top: 0; }
+  .priority-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; margin-top: 16px; }
+  .priority-item {
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel-hi);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .priority-item:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .priority-item h4 { margin: 0 0 6px; font-size: 14px; }
+  .priority-item p { margin: 0; color: var(--muted); font-size: 13px; }
+  .priority-item .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .tag.high { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+  .tag.med { background: rgba(234, 179, 8, 0.2); color: #fde68a; }
+  .tag.low { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+
+  footer { margin: 40px 0 20px; color: var(--muted); font-size: 12px; text-align: center; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>NCSC Software Security Code of Practice</h1>
+  <p>Compliance review for the scc200project transport application. Review date: 20 April 2026. Version reviewed: HEAD on main.</p>
+</header>
+
+<div class="container">
+
+  <!-- SUMMARY STATS -->
+  <div class="summary-grid">
+    <div class="stat total"><div class="stat-label">Principles</div><div class="stat-num">14</div><div>across 4 themes</div></div>
+    <div class="stat good"><div class="stat-label">Met</div><div class="stat-num" id="stat-good">0</div><div>fully evidenced</div></div>
+    <div class="stat partial"><div class="stat-label">Partial</div><div class="stat-num" id="stat-partial">0</div><div>some evidence</div></div>
+    <div class="stat bad"><div class="stat-label">Gaps</div><div class="stat-num" id="stat-bad">0</div><div>missing / at risk</div></div>
+  </div>
+
+  <div class="progress-wrap">
+    <div><strong>Overall compliance posture</strong></div>
+    <div class="progress-bar" id="overall-bar"></div>
+    <div class="legend">
+      <span class="l-good">Met</span>
+      <span class="l-partial">Partial</span>
+      <span class="l-bad">Gap</span>
+    </div>
+    <p style="color: var(--muted); font-size: 13px; margin: 12px 0 0;">
+      This is a voluntary code aimed at vendors selling software business-to-business. A university group project is not in formal scope, but the principles are still a useful baseline to aim for.
+    </p>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="bad">Gaps only</button>
+    <button class="filter-btn" data-filter="partial">Partial only</button>
+    <button class="filter-btn" data-filter="good">Met only</button>
+  </div>
+
+  <!-- THEMES & PRINCIPLES -->
+  <div id="themes"></div>
+
+  <!-- PRIORITY RECOMMENDATIONS -->
+  <div class="priority-section">
+    <h2>Prioritised list of changes to consider</h2>
+    <p style="color: var(--muted); margin-top: 0;">Click a card to jump to the relevant principle. Priority reflects impact on code-of-practice conformance and general security hygiene, not effort.</p>
+    <div class="priority-list" id="priority-list"></div>
+  </div>
+
+  <footer>
+    Generated for Fin. No code changes were made; this report only lists recommended changes.<br>
+    Based on the NCSC Software Security Code of Practice (May 2025) and its Assurance Principles and Claims.
+  </footer>
+</div>
+
+<script>
+const DATA = [
+  {
+    theme: "Theme 1 - Secure design and development",
+    principles: [
+      {
+        id: "1.1",
+        title: "Follow an established secure development framework",
+        status: "bad",
+        claims: [
+          { t: "The development framework used is documented", s: "bad" },
+          { t: "Developers are trained in the use of the framework and tools", s: "bad" },
+          { t: "Tools are maintained and updated", s: "partial" },
+          { t: "Items requiring configuration control are identified and version control is used", s: "good" },
+          { t: "Requirements are captured and recorded", s: "partial" },
+          { t: "Software is designed for user need", s: "good" },
+        ],
+        gaps: [
+          "No written SDLC or reference to an established framework (e.g. NIST SSDF, BSIMM, OWASP SAMM). Add a short SECURE_DEVELOPMENT.md.",
+          "No record of developer security training or onboarding checklist.",
+          "Requirements live only in the README (<span class='file-ref'>README.md</span> is 391 bytes). Capture functional and non-functional requirements in a REQUIREMENTS.md or issue tracker.",
+          "Tooling is in place (Docker, pip, npm, Vite, Flask-Talisman, Flask-Limiter) but no documented update cadence.",
+        ],
+      },
+      {
+        id: "1.2",
+        title: "Understand composition of software and assess third-party component risks",
+        status: "partial",
+        claims: [
+          { t: "All third-party components are identified and documented", s: "partial" },
+          { t: "Integrity of third-party components and updates is verified", s: "bad" },
+          { t: "Each third-party component is tested before being first deployed", s: "bad" },
+          { t: "Third-party component updates are tested", s: "bad" },
+          { t: "Processes are in place to manage and deploy updates to third-party components", s: "bad" },
+        ],
+        gaps: [
+          "<span class='file-ref'>backend/requirements.txt</span> is pinned but contains no integrity hashes. Consider pip-compile / pip install --require-hashes, or move to uv or Poetry with a hashed lockfile.",
+          "<span class='file-ref'>frontend/package-lock.json</span> exists (good), but there is no SBOM (CycloneDX or SPDX). Generate one per build, e.g. with cyclonedx-py and cyclonedx-npm.",
+          "No automated dependency vulnerability scanning: no pip-audit, npm audit in CI, Dependabot or Renovate.",
+          "No recorded process for validating third-party component updates before use.",
+        ],
+      },
+      {
+        id: "1.3",
+        title: "Clear process for testing software and updates before distribution",
+        status: "bad",
+        claims: [
+          { t: "A test plan exists that covers all requirements and third-party components", s: "bad" },
+          { t: "Execution of the test plan is automated and repeatable wherever possible", s: "partial" },
+          { t: "Defects identified during testing are addressed", s: "partial" },
+        ],
+        gaps: [
+          "Only 3 frontend tests exist (<span class='file-ref'>sessionCache.test.js</span>, <span class='file-ref'>MobilePlanView.test.jsx</span>, <span class='file-ref'>useIsMobile.test.js</span>). No backend tests at all under <span class='file-ref'>backend/</span>.",
+          "No test plan document, no coverage targets, no integration or end-to-end tests.",
+          "No CI pipeline to run tests automatically on pull requests (see 2.x below).",
+          "No defect tracker reference (issues can be used on GitHub but this is not documented).",
+        ],
+      },
+      {
+        id: "1.4",
+        title: "Secure by design and secure by default",
+        status: "partial",
+        claims: [
+          { t: "Threat modelling has been used in design", s: "bad" },
+          { t: "Multi-factor authentication for privileged users is enforced", s: "bad" },
+          { t: "Default (and persistent) passwords are not used", s: "good" },
+          { t: "Data input to the software is validated", s: "good" },
+          { t: "Credentials and sensitive data are securely stored", s: "partial" },
+        ],
+        gaps: [
+          "No threat model document. Produce a simple STRIDE diagram for the public API surface and live feed ingestion paths.",
+          "No MFA for any user role, and no 'privileged user' concept. There is no admin role, so define one or explicitly note that all users are equal-privilege.",
+          "Password policy is length-only (12-128 chars, <span class='file-ref'>backend/validation.py</span>). Consider rejecting known-breached passwords (HIBP k-anonymity) or requiring complexity.",
+          "Credentials use pbkdf2:sha256 via Werkzeug (<span class='file-ref'>account_service.py:79</span>). Acceptable, but argon2id is the current best-practice KDF.",
+          "User and session stores are JSON files (<span class='file-ref'>users.json</span>, <span class='file-ref'>sessions.json</span>) with no at-rest encryption. Fine for coursework, not for production; migrate to a proper database with encrypted volumes.",
+          "No account lockout, no rate limit on failed-password attempts beyond the generic <span class='file-ref'>10/min; 30/hr</span> on login. Add exponential backoff or lockout after N failures.",
+          "<span class='file-ref'>backend/app.py:29</span>: <code>SESSION_COOKIE_SECURE = False</code> and <span class='file-ref'>:79</span>: <code>force_https=False</code>. Flip both for production builds driven by an env flag.",
+          "<span class='file-ref'>backend/app.py:83</span>: <code>x_xss_protection=False</code> is actually correct (OWASP now advises against that header) but worth a comment so future devs do not re-enable it.",
+          "CSP allows <code>'unsafe-inline'</code> for <code>style-src</code> (<span class='file-ref'>backend/app.py:70</span>). Tighten by moving inline styles to a stylesheet or using nonces.",
+          "Rate limiter uses <code>storage_uri=\"memory://\"</code> (<span class='file-ref'>backend/extensions.py</span>). Fails open under multi-worker deployment; use Redis or memcached in production.",
+          "No CSRF protection on state-changing endpoints. Cookies are SameSite=Lax which is a mitigation, but a CSRF token (e.g. flask-seasurf) is stronger.",
+          "No expired-session cleanup code visible in <span class='file-ref'>account_service.py</span>; <span class='file-ref'>sessions.json</span> will grow without bound.",
+        ],
+      },
+    ],
+  },
+  {
+    theme: "Theme 2 - Build environment security",
+    principles: [
+      {
+        id: "2.1",
+        title: "Protect the build environment against unauthorised access",
+        status: "bad",
+        claims: [
+          { t: "Roles are defined that specify data and functionality each role can access", s: "bad" },
+          { t: "Users of the build environment are required to authenticate on a regular basis", s: "partial" },
+          { t: "Users are issued credentials bound to their role", s: "partial" },
+          { t: "Credentials are securely managed and stored", s: "partial" },
+          { t: "Credentials are multi factor", s: "bad" },
+          { t: "Users with access are regularly reviewed to ensure legitimate need", s: "bad" },
+        ],
+        gaps: [
+          "There is no separate build environment. Builds run from developer laptops (<code>python app.py</code>, <code>npm run build</code>), which is implicitly the same place code is written and tested - the Code of Practice expects logical or physical separation.",
+          "Set up a CI/CD environment (e.g. GitHub Actions) so the build is reproducible and isolated. Then lock down who can trigger and modify it.",
+          "Enforce MFA on GitHub for every contributor, enable branch protection on <code>main</code>, require PR reviews, and require signed commits or signed tags.",
+          "Document who has push/merge access and review that list at a set cadence (e.g. each term).",
+        ],
+      },
+      {
+        id: "2.2",
+        title: "Control and log changes to the build environment",
+        status: "partial",
+        claims: [
+          { t: "Access and changes to the build environment are logged", s: "partial" },
+          { t: "Only authorised personnel can make changes to the build environment", s: "partial" },
+          { t: "Logs are auditable and retained for an agreed period", s: "bad" },
+          { t: "The confidentiality and integrity of logs is protected", s: "bad" },
+        ],
+        gaps: [
+          "Git history gives a commit log, but there is no CI log, no deployment log, and no retention policy.",
+          "Once CI is in place, export build logs to a retained store (at least 90 days is a reasonable default).",
+          "Require signed commits / tags to protect log integrity.",
+        ],
+      },
+    ],
+  },
+  {
+    theme: "Theme 3 - Secure deployment and maintenance",
+    principles: [
+      {
+        id: "3.1",
+        title: "Distribute software securely to customers",
+        status: "bad",
+        claims: [
+          { t: "The integrity of software (including updates) can be verified in the customer environment", s: "bad" },
+          { t: "Software (including updates) is distributed over trusted channels", s: "bad" },
+        ],
+        gaps: [
+          "No release artefacts are produced and no signing is performed. If this app is deployed as a Docker image, sign it (e.g. cosign, sigstore) and publish digests.",
+          "Document the distribution channel (container registry URL, checksum list) and include it in user docs.",
+        ],
+      },
+      {
+        id: "3.2",
+        title: "Implement and publish an effective vulnerability disclosure process",
+        status: "bad",
+        claims: [
+          { t: "A vulnerability disclosure policy and process is published", s: "bad" },
+          { t: "The process describes how to confidentially report vulnerabilities", s: "bad" },
+        ],
+        gaps: [
+          "No SECURITY.md, security.txt, or equivalent in the repo. Add a <span class='file-ref'>SECURITY.md</span> following ISO/IEC 29147 or GitHub's template with: scope, contact email or form, PGP key or encrypted channel, expected response SLAs, safe-harbour statement.",
+          "Also publish <span class='file-ref'>.well-known/security.txt</span> served by Flask so crawlers and researchers can find the contact.",
+        ],
+      },
+      {
+        id: "3.3",
+        title: "Proactively detect, prioritise and manage vulnerabilities",
+        status: "bad",
+        claims: [
+          { t: "Knowledge of public vulnerabilities is kept up to date", s: "bad" },
+          { t: "A vulnerability management plan exists that assesses and prioritises responses", s: "bad" },
+        ],
+        gaps: [
+          "No automated scanning (pip-audit, npm audit, CodeQL, Snyk, Trivy on the container). Add these to CI.",
+          "No written triage / prioritisation plan. Adopt CVSS-based triage with SLAs (e.g. critical = 7 days, high = 30 days).",
+        ],
+      },
+      {
+        id: "3.4",
+        title: "Report vulnerabilities to relevant parties where appropriate",
+        status: "bad",
+        claims: [
+          { t: "Internal security teams are informed", s: "partial" },
+          { t: "Affected customers are informed", s: "bad" },
+        ],
+        gaps: [
+          "No documented internal escalation path. Even for a small team, name who receives reports.",
+          "No mailing list, status page, or published advisory channel for customers or users.",
+        ],
+      },
+      {
+        id: "3.5",
+        title: "Provide timely security updates, patches and notifications",
+        status: "bad",
+        claims: [
+          { t: "Security updates are distributed as soon as is practicable", s: "bad" },
+          { t: "Security updates are tested and secure by default", s: "bad" },
+        ],
+        gaps: [
+          "No release cadence is documented and no update channel exists. Add a CHANGELOG.md and use semantic-versioned tags.",
+          "Once CI is in place, require tests to pass on the release tag before the artefact is published.",
+        ],
+      },
+    ],
+  },
+  {
+    theme: "Theme 4 - Communication with customers",
+    principles: [
+      {
+        id: "4.1",
+        title: "Provide information on support and maintenance levels",
+        status: "partial",
+        claims: [
+          { t: "'End of support' dates are published for all software components", s: "bad" },
+          { t: "A policy on frequency of updates and the process for applying them is published", s: "bad" },
+          { t: "User documentation describes how to correctly and securely apply updates and use software", s: "partial" },
+        ],
+        gaps: [
+          "<span class='file-ref'>README.md</span> only documents how to run locally. Expand to cover production deployment, security configuration (setting SESSION_COOKIE_SECURE, force_https, SECRET_KEY rotation), and how to apply updates.",
+          "<span class='file-ref'>ACCESSIBILITY_GUIDE.md</span> and <span class='file-ref'>LIVE_TRACKING_FEATURES.md</span> cover features but not support terms.",
+          "Publish a SUPPORT.md covering: supported versions, update cadence, where to get help.",
+        ],
+      },
+      {
+        id: "4.2",
+        title: "At least 1 year notice of end of support",
+        status: "bad",
+        claims: [
+          { t: "Customers are given at least 1 year's notice of when software will no longer be supported", s: "bad" },
+        ],
+        gaps: [
+          "No lifecycle / EOL policy exists. Even a one-paragraph statement in SUPPORT.md would satisfy the intent.",
+        ],
+      },
+      {
+        id: "4.3",
+        title: "Inform customers of notable incidents",
+        status: "bad",
+        claims: [
+          { t: "An incident support plan is published", s: "bad" },
+          { t: "Customers are informed of relevant incidents in a timely manner", s: "bad" },
+        ],
+        gaps: [
+          "No INCIDENT_RESPONSE.md or similar. Add a short plan covering: detection, triage, containment, communication template, post-mortem.",
+          "No status page or notification channel. For a small project, a GitHub repo label plus a pinned issue is a valid lightweight option.",
+        ],
+      },
+    ],
+  },
+];
+
+// Non-code-of-practice but security-adjacent issues worth flagging
+const EXTRA_FINDINGS = [
+  "<span class='file-ref'>backend/live_data/</span> and <span class='file-ref'>backend/server.log</span>: add log rotation and a retention policy, and ensure logs do not contain PII (user emails, session tokens).",
+  "<span class='file-ref'>backend/config.py</span> pulls from <span class='file-ref'>.env</span> at import time. Fail fast on missing required keys (e.g. WEATHER_API_KEY) rather than defaulting to an empty string, otherwise feeds silently degrade.",
+  "CORS origins are hardcoded in <span class='file-ref'>backend/config.py</span> including a specific LAN IP (192.168.23.169). Move origins to environment configuration.",
+  "<span class='file-ref'>backend/app.py:109</span>: <code>send_from_directory(FRONTEND_DIR, filename)</code> relies on Flask's path sanitisation; confirm there is no path traversal by running a fuzz test such as <code>../../../etc/passwd</code>.",
+  "Docker image runs as root by default (<span class='file-ref'>Dockerfile</span>). Add a non-root user.",
+  "<span class='file-ref'>docker-compose.yml</span> references <span class='file-ref'>backend/.env</span> - ensure that file is not committed (already covered in <span class='file-ref'>.gitignore</span>) but also that the image itself does not bake it in at build time.",
+  "Frontend has <code>test:coverage</code> but no threshold. Enforce a minimum coverage (e.g. 70%) in CI.",
+  "No <span class='file-ref'>LICENSE</span> file at repo root, which is not a Code of Practice item but is standard good practice.",
+];
+
+// Priority recommendations
+const PRIORITIES = [
+  { tag: "high", pid: "3.2", title: "Add SECURITY.md and security.txt", why: "The single quickest win. Satisfies principle 3.2 directly." },
+  { tag: "high", pid: "1.3", title: "Add backend unit tests + CI", why: "Enables principles 1.3, 2.1, 2.2, 3.3 and 3.5. GitHub Actions free for public repos." },
+  { tag: "high", pid: "1.2", title: "Automated dependency scanning", why: "pip-audit, npm audit or Dependabot. Covers 1.2 and 3.3." },
+  { tag: "high", pid: "1.4", title: "Production hardening flags", why: "Flip SESSION_COOKIE_SECURE and force_https via env in production. Low-effort, direct risk reduction." },
+  { tag: "high", pid: "2.1", title: "Branch protection + MFA on GitHub", why: "Supports 2.1. Takes minutes, protects the build environment." },
+  { tag: "med", pid: "1.2", title: "Generate an SBOM per release", why: "CycloneDX for Python and npm. Attaches to release artefacts." },
+  { tag: "med", pid: "1.4", title: "Document a threat model", why: "One page STRIDE diagram is enough to satisfy the claim and catches design flaws." },
+  { tag: "med", pid: "4.1", title: "Write SUPPORT.md + CHANGELOG.md", why: "Satisfies 4.1 and 4.2. Enables meaningful release notes." },
+  { tag: "med", pid: "4.3", title: "Incident response playbook", why: "Short INCIDENT_RESPONSE.md covers 4.3." },
+  { tag: "med", pid: "1.4", title: "Move rate limiter to Redis", why: "Current in-memory store is bypassable with multiple workers." },
+  { tag: "low", pid: "1.4", title: "Add CSRF tokens to state-changing routes", why: "Stronger than SameSite alone." },
+  { tag: "low", pid: "1.4", title: "Replace PBKDF2 with Argon2id", why: "Modern best-practice KDF. Low effort with passlib or argon2-cffi." },
+  { tag: "low", pid: "3.1", title: "Sign container images", why: "cosign / sigstore. Needed if you distribute the container." },
+  { tag: "low", pid: "1.4", title: "Expire old sessions", why: "sessions.json grows without bound. Add cleanup on login or scheduled." },
+];
+
+// ---------- render ----------
+function render() {
+  const themesEl = document.getElementById('themes');
+  let good = 0, partial = 0, bad = 0;
+
+  DATA.forEach((theme, ti) => {
+    const themeDiv = document.createElement('div');
+    themeDiv.className = 'theme open';
+    const counts = { good: 0, partial: 0, bad: 0 };
+    theme.principles.forEach(p => counts[p.status]++);
+    good += counts.good; partial += counts.partial; bad += counts.bad;
+
+    themeDiv.innerHTML = `
+      <div class="theme-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="theme-title"><span class="caret">&#9654;</span> ${theme.theme}</div>
+        <div style="font-size: 13px; color: var(--muted);">
+          <span style="color: var(--good)">&#9679; ${counts.good}</span>
+          <span style="color: var(--partial); margin: 0 8px">&#9679; ${counts.partial}</span>
+          <span style="color: var(--bad)">&#9679; ${counts.bad}</span>
+        </div>
+      </div>
+      <div class="theme-body" id="theme-body-${ti}"></div>
+    `;
+    themesEl.appendChild(themeDiv);
+
+    const body = themeDiv.querySelector('.theme-body');
+    theme.principles.forEach((p, pi) => {
+      const principleDiv = document.createElement('div');
+      principleDiv.className = 'principle';
+      principleDiv.setAttribute('data-status', p.status);
+      principleDiv.setAttribute('data-pid', p.id);
+      principleDiv.innerHTML = `
+        <div class="principle-header" onclick="this.parentElement.classList.toggle('open')">
+          <div class="status-dot ${p.status}"></div>
+          <div style="flex: 1;">
+            <span class="principle-num">${p.id}</span>
+            <span class="principle-title">${p.title}</span>
+          </div>
+          <div style="color: var(--muted); font-size: 12px;">click to expand</div>
+        </div>
+        <div class="principle-details">
+          <table class="claims-table">
+            <tr><th></th><th style="text-align:left; padding: 6px 10px; color: var(--muted); font-size: 12px;">Status</th><th style="text-align:left; padding: 6px 10px; color: var(--muted); font-size: 12px;">Claim</th></tr>
+            ${p.claims.map(c => `
+              <tr class="c-${c.s}">
+                <td></td>
+                <td class="icon-cell ${c.s}">${c.s === 'good' ? '&#10003;' : c.s === 'partial' ? '&#9888;' : '&#10007;'}</td>
+                <td>${c.t}</td>
+              </tr>
+            `).join('')}
+          </table>
+          ${p.gaps && p.gaps.length ? `
+            <div class="gap-box ${p.status}">
+              <h4>Suggested changes</h4>
+              <ul>${p.gaps.map(g => `<li>${g}</li>`).join('')}</ul>
+            </div>
+          ` : ''}
+        </div>
+      `;
+      body.appendChild(principleDiv);
+    });
+  });
+
+  // Extra findings block
+  const extraTheme = document.createElement('div');
+  extraTheme.className = 'theme open';
+  extraTheme.innerHTML = `
+    <div class="theme-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="theme-title"><span class="caret">&#9654;</span> Additional security-hygiene findings</div>
+      <div style="font-size: 13px; color: var(--muted);">outside the 14 principles</div>
+    </div>
+    <div class="theme-body">
+      <div class="gap-box partial" style="margin-top: 16px;">
+        <h4>Other items worth considering</h4>
+        <ul>${EXTRA_FINDINGS.map(f => `<li>${f}</li>`).join('')}</ul>
+      </div>
+    </div>
+  `;
+  document.getElementById('themes').appendChild(extraTheme);
+
+  // Stats
+  document.getElementById('stat-good').textContent = good;
+  document.getElementById('stat-partial').textContent = partial;
+  document.getElementById('stat-bad').textContent = bad;
+
+  // Progress bar
+  const total = good + partial + bad;
+  const bar = document.getElementById('overall-bar');
+  if (good) bar.innerHTML += `<div class="progress-seg good" style="flex: ${good}">${good}</div>`;
+  if (partial) bar.innerHTML += `<div class="progress-seg partial" style="flex: ${partial}">${partial}</div>`;
+  if (bad) bar.innerHTML += `<div class="progress-seg bad" style="flex: ${bad}">${bad}</div>`;
+
+  // Priorities
+  const pl = document.getElementById('priority-list');
+  PRIORITIES.forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'priority-item';
+    d.innerHTML = `
+      <span class="tag ${p.tag}">${p.tag.toUpperCase()} PRIORITY</span>
+      <h4>${p.title}</h4>
+      <p>${p.why}</p>
+      <p style="font-size: 11px; margin-top: 8px; color: var(--accent);">Principle ${p.pid}</p>
+    `;
+    d.addEventListener('click', () => {
+      const target = document.querySelector(`.principle[data-pid="${p.pid}"]`);
+      if (target) {
+        target.classList.add('open');
+        target.closest('.theme').classList.add('open');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.style.outline = '2px solid var(--accent)';
+        setTimeout(() => target.style.outline = '', 2000);
+      }
+    });
+    pl.appendChild(d);
+  });
+}
+render();
+
+// Filter
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.getAttribute('data-filter');
+    document.querySelectorAll('.principle').forEach(p => {
+      p.style.display = (f === 'all' || p.getAttribute('data-status') === f) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

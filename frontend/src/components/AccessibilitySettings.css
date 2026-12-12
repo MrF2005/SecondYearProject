@@ -1,0 +1,344 @@
+/* Accessibility Settings Styling */
+
+.accessibility-settings {
+    padding: 1.5rem;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.a11y-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.a11y-tabs-nav {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 2px solid #e2e8f0;
+    flex-wrap: wrap;
+}
+
+.a11y-tab-btn {
+    padding: 0.75rem 1.5rem;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-weight: 600;
+    color: #64748b;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+.a11y-tab-btn:hover {
+    color: #2563eb;
+}
+
+.a11y-tab-btn.active {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+}
+
+.a11y-tab-content {
+    display: none;
+}
+
+.a11y-tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.a11y-tab-content h3 {
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    color: #1e293b;
+}
+
+.a11y-setting {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.a11y-setting label {
+    display: block;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.75rem;
+}
+
+.a11y-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.a11y-checkbox-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #2563eb;
+}
+
+.a11y-button-group {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.a11y-mode-btn,
+.a11y-spacing-btn {
+    padding: 0.75rem 1rem;
+    border: 2px solid #cbd5e1;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #475569;
+    transition: all 0.3s;
+}
+
+.a11y-mode-btn:hover,
+.a11y-spacing-btn:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.a11y-mode-btn.active,
+.a11y-spacing-btn.active {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.a11y-slider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.size-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.size-label.small {
+    font-size: 0.875rem;
+}
+
+.size-label.large {
+    font-size: 1.5rem;
+}
+
+.a11y-range {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: #e2e8f0;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.a11y-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2563eb;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.a11y-range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2563eb;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.size-display {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-top: 0.5rem;
+}
+
+.a11y-help-text {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+.a11y-preview {
+    background: white;
+    padding: 1rem;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    margin-top: 1rem;
+}
+
+.a11y-preview p {
+    margin: 0;
+    color: #1e293b;
+    line-height: var(--line-spacing, 1.5);
+}
+
+.travel-a11y-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.travel-a11y-grid .a11y-setting {
+    margin-bottom: 0;
+}
+
+.a11y-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.reset-btn {
+    padding: 0.75rem 1.5rem;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #475569;
+    transition: all 0.3s;
+}
+
+.reset-btn:hover {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+}
+
+/* Tab switching with JavaScript */
+.a11y-tab-btn[data-tab] {
+    position: relative;
+}
+
+.a11y-tab-btn[data-tab]:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Accessibility Responsive */
+@media (max-width: 768px) {
+    .accessibility-settings {
+        padding: 1rem;
+        max-height: 70vh;
+    }
+
+    .a11y-tabs-nav {
+        gap: 0.25rem;
+    }
+
+    .a11y-tab-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .a11y-button-group {
+        flex-direction: column;
+    }
+
+    .a11y-mode-btn,
+    .a11y-spacing-btn {
+        width: 100%;
+    }
+
+    .travel-a11y-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .a11y-actions {
+        flex-direction: column;
+    }
+
+    .reset-btn {
+        width: 100%;
+    }
+}
+/* Travel Accessibility Modal Content */
+.travel-a11y-modal-content {
+    padding: 1.5rem 0;
+}
+
+.travel-a11y-modal-content h3 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+}
+
+.travel-a11y-modal-content .a11y-help-text {
+    font-size: 0.875rem;
+    color: var(--text-tertiary);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.travel-a11y-modal-content .travel-a11y-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.travel-a11y-modal-content .a11y-setting {
+    margin-bottom: 0;
+    background: var(--bg-tertiary);
+    padding: 1rem;
+    border-radius: 6px;
+}
+
+.travel-a11y-modal-content .a11y-checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.travel-a11y-modal-content .a11y-checkbox-label input[type="checkbox"] {
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+}
+
+.travel-a11y-modal-content .a11y-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+@media (max-width: 768px) {
+    .travel-a11y-modal-content .travel-a11y-grid {
+        grid-template-columns: 1fr;
+    }
+}

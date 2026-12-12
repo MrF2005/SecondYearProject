@@ -1,0 +1,266 @@
+[
+  {
+    "start": "Lancaster",
+    "destination": "Preston",
+    "mode": "bus",
+    "steps": [
+      { "mode": "bus", "icon": "\ud83d\ude8c", "name": "Bus 40", "desc": "Lancaster to Preston", "time": "1h 5min" }
+    ],
+    "duration": "1h 5min",
+    "duration_mins": 65,
+    "price": 5.20,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Lancaster",
+    "destination": "Preston",
+    "mode": "train",
+    "steps": [
+      { "mode": "train", "icon": "\ud83d\ude82", "name": "Avanti West Coast", "desc": "Lancaster to Preston", "time": "34 min" }
+    ],
+    "duration": "34 min",
+    "duration_mins": 34,
+    "price": 12.40,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Lancaster",
+    "destination": "Preston",
+    "mode": "mixed",
+    "steps": [
+      { "mode": "bus", "icon": "\ud83d\ude8c", "name": "Bus X1", "desc": "Lancaster to Preston Station", "time": "20 min" },
+      { "mode": "train", "icon": "\ud83d\ude82", "name": "Northern Rail", "desc": "Preston Station to Preston City Centre", "time": "25 min" }
+    ],
+    "duration": "45 min",
+    "duration_mins": 45,
+    "price": 8.50,
+    "transfers": 1,
+    "status": "on-time"
+  },
+  {
+    "start": "Lancaster",
+    "destination": "Blackpool",
+    "mode": "bus",
+    "steps": [
+      { "mode": "bus", "icon": "\ud83d\ude8c", "name": "Bus 42", "desc": "Lancaster to Blackpool", "time": "1h 30min" }
+    ],
+    "duration": "1h 30min",
+    "duration_mins": 90,
+    "price": 6.80,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Lancaster",
+    "destination": "Blackpool",
+    "mode": "train",
+    "steps": [
+      { "mode": "train", "icon": "\ud83d\ude82", "name": "Northern Rail", "desc": "Lancaster to Preston", "time": "20 min" },
+      { "mode": "train", "icon": "\ud83d\ude82", "name": "Northern Rail", "desc": "Preston to Blackpool North", "time": "25 min" }
+    ],
+    "duration": "50 min",
+    "duration_mins": 50,
+    "price": 14.60,
+    "transfers": 1,
+    "status": "on-time"
+  },
+  {
+    "start": "Lancaster",
+    "destination": "Blackpool",
+    "mode": "mixed",
+    "steps": [
+      { "mode": "train", "icon": "\ud83d\ude82", "name": "Northern Rail", "desc": "Lancaster to Preston", "time": "20 min" },
+      { "mode": "bus", "icon": "\ud83d\ude8c", "name": "Bus 68", "desc": "Preston to Blackpool", "time": "45 min" }
+    ],
+    "duration": "1h 10min",
+    "duration_mins": 70,
+    "price": 9.20,
+    "transfers": 1,
+    "status": "on-time"
+  },
+  {
+    "start": "Lancaster",
+    "destination": "Morecambe",
+    "mode": "bus",
+    "steps": [
+      { "mode": "bus", "icon": "\ud83d\ude8c", "name": "Bus 4", "desc": "Lancaster to Morecambe", "time": "25 min" }
+    ],
+    "duration": "25 min",
+    "duration_mins": 25,
+    "price": 2.80,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Lancaster",
+    "destination": "Morecambe",
+    "mode": "train",
+    "steps": [
+      { "mode": "train", "icon": "\ud83d\ude82", "name": "Northern Rail", "desc": "Lancaster to Morecambe", "time": "10 min" }
+    ],
+    "duration": "10 min",
+    "duration_mins": 10,
+    "price": 4.20,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Lancaster",
+    "destination": "Lancaster University",
+    "mode": "bus",
+    "steps": [
+      { "mode": "bus", "icon": "\ud83d\ude8c", "name": "Bus 4", "desc": "Lancaster to Lancaster University", "time": "15 min" }
+    ],
+    "duration": "15 min",
+    "duration_mins": 15,
+    "price": 2.00,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Preston",
+    "destination": "Lancaster",
+    "mode": "bus",
+    "steps": [
+      { "mode": "bus", "icon": "\ud83d\ude8c", "name": "Bus 40", "desc": "Preston to Lancaster", "time": "1h 5min" }
+    ],
+    "duration": "1h 5min",
+    "duration_mins": 65,
+    "price": 5.20,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Preston",
+    "destination": "Lancaster",
+    "mode": "train",
+    "steps": [
+      { "mode": "train", "icon": "\ud83d\ude82", "name": "Avanti West Coast", "desc": "Preston to Lancaster", "time": "34 min" }
+    ],
+    "duration": "34 min",
+    "duration_mins": 34,
+    "price": 12.40,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Preston",
+    "destination": "Blackpool",
+    "mode": "bus",
+    "steps": [
+      { "mode": "bus", "icon": "\ud83d\ude8c", "name": "Bus 68", "desc": "Preston to Blackpool", "time": "50 min" }
+    ],
+    "duration": "50 min",
+    "duration_mins": 50,
+    "price": 4.50,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Preston",
+    "destination": "Blackpool",
+    "mode": "train",
+    "steps": [
+      { "mode": "train", "icon": "\ud83d\ude82", "name": "Northern Rail", "desc": "Preston to Blackpool North", "time": "25 min" }
+    ],
+    "duration": "25 min",
+    "duration_mins": 25,
+    "price": 7.80,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Blackpool",
+    "destination": "Preston",
+    "mode": "bus",
+    "steps": [
+      { "mode": "bus", "icon": "\ud83d\ude8c", "name": "Bus 68", "desc": "Blackpool to Preston", "time": "50 min" }
+    ],
+    "duration": "50 min",
+    "duration_mins": 50,
+    "price": 4.50,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Blackpool",
+    "destination": "Preston",
+    "mode": "train",
+    "steps": [
+      { "mode": "train", "icon": "\ud83d\ude82", "name": "Northern Rail", "desc": "Blackpool North to Preston", "time": "25 min" }
+    ],
+    "duration": "25 min",
+    "duration_mins": 25,
+    "price": 7.80,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Blackpool",
+    "destination": "Lancaster",
+    "mode": "train",
+    "steps": [
+      { "mode": "train", "icon": "\ud83d\ude82", "name": "Northern Rail", "desc": "Blackpool North to Preston", "time": "25 min" },
+      { "mode": "train", "icon": "\ud83d\ude82", "name": "Northern Rail", "desc": "Preston to Lancaster", "time": "20 min" }
+    ],
+    "duration": "50 min",
+    "duration_mins": 50,
+    "price": 14.60,
+    "transfers": 1,
+    "status": "on-time"
+  },
+  {
+    "start": "Blackpool",
+    "destination": "Lancaster",
+    "mode": "bus",
+    "steps": [
+      { "mode": "bus", "icon": "\ud83d\ude8c", "name": "Bus 42", "desc": "Blackpool to Lancaster", "time": "1h 30min" }
+    ],
+    "duration": "1h 30min",
+    "duration_mins": 90,
+    "price": 6.80,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Morecambe",
+    "destination": "Lancaster",
+    "mode": "bus",
+    "steps": [
+      { "mode": "bus", "icon": "\ud83d\ude8c", "name": "Bus 4", "desc": "Morecambe to Lancaster", "time": "25 min" }
+    ],
+    "duration": "25 min",
+    "duration_mins": 25,
+    "price": 2.80,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Morecambe",
+    "destination": "Lancaster",
+    "mode": "train",
+    "steps": [
+      { "mode": "train", "icon": "\ud83d\ude82", "name": "Northern Rail", "desc": "Morecambe to Lancaster", "time": "10 min" }
+    ],
+    "duration": "10 min",
+    "duration_mins": 10,
+    "price": 4.20,
+    "transfers": 0,
+    "status": "on-time"
+  },
+  {
+    "start": "Lancaster University",
+    "destination": "Lancaster",
+    "mode": "bus",
+    "steps": [
+      { "mode": "bus", "icon": "\ud83d\ude8c", "name": "Bus 4", "desc": "Lancaster University to Lancaster", "time": "15 min" }
+    ],
+    "duration": "15 min",
+    "duration_mins": 15,
+    "price": 2.00,
+    "transfers": 0,
+    "status": "on-time"
+  }
+]
